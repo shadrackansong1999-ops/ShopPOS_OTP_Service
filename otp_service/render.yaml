@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: shoppos-otp
+    runtime: python
+    rootDir: otp_service
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 8 -b 0.0.0.0:$PORT otp_app:app
+    envVars:
+      - key: BEHIND_PROXY
+        value: "1"
+      - key: MAIL_TRANSPORT
+        value: "brevo"
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: INSTALL_OTP_RECIPIENT
+        sync: false
+      - key: ACTIVATION_SIGNING_KEY
+        sync: false
